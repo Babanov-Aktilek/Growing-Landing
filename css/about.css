@@ -1,0 +1,203 @@
+/* Основные стили страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc;
+    color: #334155;
+    margin: 0;
+    padding: 0;
+}
+
+/* Шапка сайта */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.header-title h3 {
+    margin: 0;
+    font-size: 22px;
+    color: #0f172a;
+}
+
+.header-title span {
+    color: #2563eb;
+}
+
+.header-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-a {
+    text-decoration: none;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.nav-a:hover {
+    color: #2563eb;
+}
+
+.h-btn {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.h-btn:hover {
+    background-color: #1d4ed8;
+}
+
+/* Секция с карточками */
+section {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    padding: 40px 5%;
+    align-items: start;
+}
+
+/* Левая карточка профиля */
+.student {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.student-img {
+    width: 120px;
+    height: 120px;
+    background-color: #e2e8f0;
+    border-radius: 50%;
+    margin: 0 auto 15px auto;
+    background-size: cover;
+}
+
+.student-name h3 {
+    margin: 5px 0;
+    color: #0f172a;
+}
+
+.professia {
+    color: #64748b;
+    font-weight: normal;
+    margin-bottom: 10px;
+}
+
+.description1 {
+    font-size: 14px;
+    color: #475569;
+}
+
+/* Правая часть с инфо-блоками */
+.student-info-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Блок статуса и доступа */
+.student-status, .access-and-price {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.access-and-price {
+    border: 2px solid #bbf7d0; /* Зеленоватая рамка как на макете */
+}
+
+.student-status h3, .access-and-price h3 {
+    margin-top: 0;
+    font-size: 18px;
+    color: #0f172a;
+}
+
+/* Поля со значениями */
+.status-info > div, .isstatus > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+}
+
+.field select {
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    outline: none;
+}
+
+/* Результаты расчетов */
+.access-result {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #f0fdf4;
+    border-radius: 8px;
+}
+
+.access-result h3, .access-result h5 {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #166534;
+}
+
+/* Нижняя секция (Категории и Итоговая карточка) */
+content {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    padding: 0 5% 40px 5%;
+}
+
+.projectcategories, .total-dev-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+}
+
+.total-dev-card {
+    border: 2px solid #fbcfe8; /* Розоватая рамка для итоговой карточки */
+}
+
+.dev-info h3 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #64748b;
+    border-bottom: 1px solid #f8fafc;
+    padding: 6px 0;
+    margin: 0;
+}
+
+.dev-info h3 p {
+    color: #0f172a;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* Адаптивность для мобильных экранов */
+@media (max-width: 900px) {
+    section, content {
+        grid-template-columns: 1fr;
+    }
+    .student-info-card {
+        grid-template-columns: 1fr;
+    }
+}
