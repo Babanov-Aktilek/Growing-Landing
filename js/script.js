@@ -209,6 +209,19 @@ function createServiceCard(service, index) {
     card.appendChild(title);
     card.appendChild(description);
     card.appendChild(arrow);
+
+    const orderButton = document.createElement('button');
+    orderButton.type = 'button';
+    orderButton.classList.add('service-order-button');
+    orderButton.textContent = 'Заказать услугу ↗';
+    const serviceValues = {
+        'Лендинги': 'landing',
+        'Адаптивная вёрстка': 'responsive',
+        'Интерактивность': 'interactive',
+        'Веб-приложения': 'webapp'
+    };
+    orderButton.dataset.service = serviceValues[service.title] || '';
+    card.appendChild(orderButton);
     return card;
 }
 function RenderServices(services) {
@@ -326,7 +339,7 @@ const projects = [
     { id: 3, title: 'Fit Planet', description: 'Промо-страница фитнес-клуба с тарифами и расписанием занятий.', category: 'landing', technologies: ['HTML', 'CSS'], rating: 3, year: 2024, image: 'images/images/project-03.svg' },
     { id: 4, title: 'Travel Wave', description: 'Лендинг турагентства с галереей направлений и формой заявки.', category: 'landing', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 4, year: 2026, image: 'images/images/project-04.svg' },
     { id: 5, title: 'Sneaker Hub', description: 'Интернет-магазин кроссовок с каталогом, корзиной и избранным.', category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 5, year: 2026, image: 'images/images/project-05.svg' },
-    { id: 6, title: 'Book Nook', description: 'Книжная лавка: каталог по жанрам и страница товара.', category: 'shop', technologies: ['HTML', 'CSS'], rating: 3, year: 2024, image: 'images/project-06.svg' },
+    { id: 6, title: 'Book Nook', description: 'Книжная лавка: каталог по жанрам и страница товара.', category: 'shop', technologies: ['HTML', 'CSS'], rating: 3, year: 2024, image: 'images/images/project-06.svg' },
     { id: 7, title: 'Green Market', description: 'Магазин эко-товаров с фильтрами и быстрым оформлением заказа.', category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript', 'React'], rating: 4, year: 2025, image: 'images/images/project-07.svg' },
     { id: 8, title: 'Tech Store', description: 'Магазин электроники со сравнением характеристик товаров.', category: 'shop', technologies: ['HTML', 'CSS', 'JavaScript'], rating: 2, year: 2024, image: 'images/images/project-08.svg' },
     { id: 9, title: 'Task Flow', description: 'Планировщик задач с проектами, приоритетами и дедлайнами.', category: 'app', technologies: ['HTML', 'CSS', 'JavaScript', 'React'], rating: 5, year: 2026, image: 'images/images/project-09.svg' },
@@ -580,15 +593,28 @@ showMoreBtn.addEventListener('click', showMore);
 updateProjects();
 
 
-// 13 Лабораторная
-// 2 задание
+// ==================== ЛАБОРАТОРНАЯ №13 ====================
+
+// Задания 02–05. Поиск по названию, описанию и технологиям.
 const searchInput = document.getElementById('project-search');
 const clearSearchBtn = document.getElementById('clear-search');
+
+function searchProjects(projects, query = '') {
+    const searchQuery = query.toLowerCase().trim();
+    if (searchQuery === '') return projects;
+
+    return projects.filter(project =>
+        project.title.toLowerCase().includes(searchQuery) ||
+        project.description.toLowerCase().includes(searchQuery) ||
+        project.technologies.some(technology =>
+            technology.toLowerCase().includes(searchQuery)
+        )
+    );
+}
 
 searchInput.addEventListener('input', () => {
     query = searchInput.value;
     limit = LIMIT_STEP;
-
     updateProjects();
 });
 
@@ -596,67 +622,203 @@ clearSearchBtn.addEventListener('click', () => {
     searchInput.value = '';
     query = '';
     limit = LIMIT_STEP;
-
     updateProjects();
+    searchInput.focus();
 });
 
-// 3 задание
-function searchProjects(projects, query = "") {
-    const searchQuery = query.toLowerCase().trim();
-    
-    if (searchQuery === "") {
-        return projects;
-    }
-    return projects.filter(project => {
-        return (
-            project.title.toLowerCase().includes(searchQuery) ||
+// Задания 06–07. Получение данных формы.
+const contactForm = document.getElementById('contact-form');
+const nameInput = document.getElementById('contact-name');
+const emailInput = document.getElementById('contact-email');
+const phoneInput = document.getElementById('contact-phone');
+const serviceInput = document.getElementById('contact-service');
+const messageInput = document.getElementById('contact-message');
+const agreementInput = document.getElementById('contact-checkbox');
+const messageCounter = document.getElementById('message-counter');
+const formFeedback = document.getElementById('form-feedback');
 
-            project.description.toLowerCase().includes(searchQuery) ||
+const nameError = document.getElementById('name-error');
+const emailError = document.getElementById('email-error');
+const phoneError = document.getElementById('phone-error');
+const serviceError = document.getElementById('service-error');
+const messageError = document.getElementById('message-error');
+const agreementError = document.getElementById('checkbox-error');
 
-            project.technologies.some(technology =>
-                technology.toLowerCase().includes(searchQuery)
-            )
-        );
-    });
+// Регулярные выражения из теории.
+const nameRe = /^[\p{L}]+(?:[ -][\p{L}]+)*$/u;
+const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const phoneRe = /^\+996\d{9}$/;
+
+// Общая функция вывода ошибки под полем.
+function showResult(input, errorElement, message = '') {
+    const hasError = message !== '';
+    errorElement.textContent = message;
+    input.classList.toggle('is-invalid', hasError);
+    input.classList.toggle('is-valid', !hasError);
+    input.setAttribute('aria-invalid', String(hasError));
+    return !hasError;
 }
 
-console.log(searchProjects(projects, "smart"));
-console.log(searchProjects(projects, "FIT "));
-console.log(searchProjects(projects, "school"));
-console.log(searchProjects(projects, "css"));
-console.log(searchProjects(projects, "Creative studio"));
-console.log(searchProjects(projects, ""));
+// Задание 08. Проверка имени.
+function validateName() {
+    const value = nameInput.value.trim();
+    const valid = value.length >= 2 && value.length <= 50 && nameRe.test(value);
+    let error = '';
+    if (!value) error = 'Введите имя.';
+    else if (value.length < 2 || value.length > 50) error = 'Имя должно содержать от 2 до 50 символов.';
+    else if (!nameRe.test(value)) error = 'Используйте только буквы, пробелы и дефисы.';
+    return showResult(nameInput, nameError, valid ? '' : error);
+}
 
+// Задание 09. Проверка email.
+function validateEmail() {
+    const valid = emailRe.test(emailInput.value.trim());
+    return showResult(emailInput, emailError, valid ? '' : 'Введите корректный email, например student@example.com.');
+}
 
-// ===== Задание 07. Получение данных =====
+// Задания 10–11. Нормализация и проверка телефона.
+function getPhoneDigits(value) {
+    let digits = value.replace(/\D/g, '');
+    if (digits.startsWith('996')) digits = digits.slice(3);
+    else if (digits.startsWith('0')) digits = digits.slice(1);
+    return digits.slice(0, 9);
+}
 
-const contactForm = document.getElementById('contact-form');
+function formatPhone(value) {
+    const digits = getPhoneDigits(value);
+    if (!digits) return '';
 
-contactForm.addEventListener('submit', (event) => {
+    let result = `+996 (${digits.slice(0, 3)}`;
+    if (digits.length >= 3) result += ')';
+    if (digits.length > 3) result += ` ${digits.slice(3, 6)}`;
+    if (digits.length > 6) result += `-${digits.slice(6, 9)}`;
+    return result;
+}
 
-    // 1. Отменяем стандартную отправку
-    event.preventDefault();
-
-    // 2. Получаем данные формы
-    const formData = new FormData(contactForm);
-
-    // 3. Преобразуем данные в объект
-    const formObject = Object.fromEntries(formData.entries());
-
-    // 4. Проверяем checkbox
-    const isChecked = formData.has('consent');
-
-    // 5. Выводим результат
-    console.log(formObject);
-    console.log('Checkbox отмечен:', isChecked);
-
+phoneInput.addEventListener('input', () => {
+    const oldValue = phoneInput.value;
+    const formatted = formatPhone(oldValue);
+    phoneInput.value = formatted;
+    phoneInput.setSelectionRange(formatted.length, formatted.length);
+    if (phoneInput.value) validatePhone();
+    else showResult(phoneInput, phoneError, '');
 });
 
+// Удаление цифры при Backspace рядом с автоматически добавленным разделителем.
+phoneInput.addEventListener('keydown', event => {
+    if (event.key !== 'Backspace') return;
+    const start = phoneInput.selectionStart;
+    const end = phoneInput.selectionEnd;
+    if (start !== end || start === 0) return;
+    const previousChar = phoneInput.value[start - 1];
+    if (/[\s()-]/.test(previousChar)) {
+        event.preventDefault();
+        const digits = getPhoneDigits(phoneInput.value);
+        const digitsBeforeCursor = getPhoneDigits(phoneInput.value.slice(0, start)).length;
+        const nextDigits = digits.slice(0, Math.max(0, digitsBeforeCursor - 1)) + digits.slice(digitsBeforeCursor);
+        phoneInput.value = formatPhone(nextDigits);
+        phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length);
+        phoneInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+});
 
+function validatePhone() {
+    const normalizedPhone = phoneInput.value.trim().replace(/[\s()-]/g, '');
+    const valid = phoneRe.test(normalizedPhone);
+    return showResult(phoneInput, phoneError, valid ? '' : 'Введите номер Кыргызстана: +996 и 9 цифр.');
+}
 
+// Задание 12. Услуга, сообщение и согласие.
+function validateService() {
+    const valid = serviceInput.value !== '';
+    return showResult(serviceInput, serviceError, valid ? '' : 'Выберите услугу.');
+}
 
+function validateMessage() {
+    const value = messageInput.value.trim();
+    const valid = value.length >= 10 && value.length <= 500;
+    let error = '';
+    if (value.length < 10) error = 'Сообщение должно содержать минимум 10 символов.';
+    else if (value.length > 500) error = 'Сообщение не должно превышать 500 символов.';
+    return showResult(messageInput, messageError, valid ? '' : error);
+}
 
+function validateAgreement() {
+    const valid = agreementInput.checked;
+    agreementError.textContent = valid ? '' : 'Необходимо согласиться на обработку данных.';
+    agreementInput.classList.toggle('is-invalid', !valid);
+    agreementInput.setAttribute('aria-invalid', String(!valid));
+    return valid;
+}
 
+function updateMessageCounter() {
+    messageCounter.textContent = `${messageInput.value.length} / 500`;
+}
 
+messageInput.addEventListener('input', () => {
+    updateMessageCounter();
+    if (messageInput.value.trim().length > 0) validateMessage();
+});
 
+serviceInput.addEventListener('change', validateService);
+agreementInput.addEventListener('change', validateAgreement);
+nameInput.addEventListener('blur', validateName);
+emailInput.addEventListener('blur', validateEmail);
+phoneInput.addEventListener('blur', validatePhone);
 
+// Задание 13. Один submit-обработчик: все проверки выполняются вместе.
+contactForm.addEventListener('submit', event => {
+    event.preventDefault();
+    formFeedback.textContent = '';
+    formFeedback.classList.remove('is-success', 'is-error');
+
+    const nameValid = validateName();
+    const emailValid = validateEmail();
+    const phoneValid = validatePhone();
+    const serviceValid = validateService();
+    const messageValid = validateMessage();
+    const agreementValid = validateAgreement();
+
+    if (!(nameValid && emailValid && phoneValid && serviceValid && messageValid && agreementValid)) {
+        formFeedback.textContent = 'Проверьте поля формы: найдены ошибки.';
+        formFeedback.classList.add('is-error');
+        return;
+    }
+
+    const formData = new FormData(contactForm);
+    const formObject = Object.fromEntries(formData.entries());
+    console.log('Данные формы (демонстрация):', formObject);
+    console.log('Checkbox отмечен:', formData.has('consent'));
+
+    formFeedback.textContent = `Спасибо, ${formObject.name}! Заявка проверена локально. Данные не отправлялись на сервер.`;
+    formFeedback.classList.add('is-success');
+    contactForm.reset();
+
+    [
+        [nameInput, nameError], [emailInput, emailError], [phoneInput, phoneError],
+        [serviceInput, serviceError], [messageInput, messageError]
+    ].forEach(([input, errorElement]) => {
+        input.classList.remove('is-invalid', 'is-valid');
+        input.removeAttribute('aria-invalid');
+        errorElement.textContent = '';
+    });
+    agreementInput.classList.remove('is-invalid');
+    agreementInput.removeAttribute('aria-invalid');
+    agreementError.textContent = '';
+    updateMessageCounter();
+});
+
+// Задание 14. Кнопки «Заказать услугу» в карточках услуг.
+const servicesList = document.getElementById('services-list');
+servicesList.addEventListener('click', event => {
+    const orderButton = event.target.closest('[data-service]');
+    if (!orderButton) return;
+
+    serviceInput.value = orderButton.dataset.service;
+    validateService();
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    nameInput.focus({ preventScroll: true });
+});
+
+// Начальное состояние счётчика сообщения.
+updateMessageCounter();
