@@ -1,5 +1,6 @@
 # Growing Landing — мой учебный проект
-https://babanov-aktilek.github.io/Growing-Landing/ -- Growing-Landing учебный проект 
+https://babanov-aktilek.github.io/Growing-Landing/ -- Growing-Landing учебный проект
+
 **Growing Landing** — сайт-портфолио, который ты будешь постепенно развивать на занятиях по HTML, CSS и JavaScript. К концу курса у тебя получится собственный адаптивный сайт с интерактивными элементами, который можно будет опубликовать в интернете.
 
 ## Как запустить проект
