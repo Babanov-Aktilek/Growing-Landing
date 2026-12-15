@@ -1765,3 +1765,18 @@ body.dark .service-order-button:hover {
         width: auto;
     }
 }
+/* ===== Лабораторная №13: стили ошибок и успеха формы ===== */
+.contact-form input.is-invalid,
+.contact-form textarea.is-invalid,
+.contact-form select.is-invalid { border-color: #ff8f8f; box-shadow: 0 0 0 2px #ff8f8f33; }
+.contact-form input.is-valid,
+.contact-form textarea.is-valid,
+.contact-form select.is-valid { border-color: #51cba2; }
+.contact-form .agreement-label input.is-invalid { border-color: #ff8f8f; }
+.message-meta { display: flex; justify-content: space-between; gap: 1rem; color: #9996b0; }
+.form-feedback { margin: .4rem 0 0; font-weight: 700; font-size: .9rem; }
+.form-feedback.is-success { color: #75d9b5; }
+.form-feedback.is-error { color: #ffaaaa; }
+#clear-search { align-self: flex-start; border: 1px solid var(--border); background: #fff; color: var(--muted); border-radius: .6rem; padding: .45rem .8rem; font-size: .78rem; font-weight: 700; }
+#clear-search:hover { color: var(--accent); border-color: #cfc4ff; }
+#project-search { min-width: 15rem; border: 1px solid var(--border); border-radius: .7rem; padding: .8rem 1rem; background: #fafaff; }
