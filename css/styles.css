@@ -1572,3 +1572,196 @@ body.dark .tech-tag { background: #302e49; border-color: #57546e; color: #c7b7ff
 body.dark .project-card__badge { background: #25243bdd; color: #c7b7ff; }
 body.dark .empty-state { background: var(--ink); border-color: var(--muted); color: var(--white); }
 body.dark .empty-illustration { filter: brightness(.9) saturate(1.1); }
+
+
+
+
+/* ===== Minimalist contact controls ===== */
+
+/* Select — выбор услуги */
+.contact-form select {
+    appearance: auto;
+    min-height: 3rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    box-shadow: none;
+    transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+body.dark .contact-form select {
+    border-color: #49475c;
+    background: #29283b;
+    color: var(--white);
+}
+
+.contact-form select:hover {
+    border-color: var(--accent);
+}
+
+.contact-form select:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    outline-offset: 1px;
+    border-color: var(--accent);
+    box-shadow: none;
+}
+
+.contact-form select option {
+    background: #fff;
+    color: var(--ink);
+}
+
+body.dark .contact-form select option {
+    background: #29283b;
+    color: var(--white);
+}
+
+
+/* Checkbox — согласие */
+.contact-form .agreement-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0.35rem 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 0.86rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.contact-form .agreement-label input {
+    appearance: none;
+    -webkit-appearance: none;
+    display: grid;
+    place-content: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: 0 0 1.05rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #aaa8b8;
+    border-radius: 0.25rem;
+    background: transparent;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.contact-form .agreement-label input::before {
+    content: "";
+    width: 0.52rem;
+    height: 0.3rem;
+    border: solid #fff;
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) scale(0);
+    transition: transform 0.12s ease;
+}
+
+.contact-form .agreement-label input:checked {
+    border-color: var(--accent);
+    background: var(--accent);
+}
+
+.contact-form .agreement-label input:checked::before {
+    transform: rotate(-45deg) scale(1);
+}
+
+.contact-form .agreement-label input:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    outline-offset: 2px;
+}
+
+
+/* Submit button — отправить */
+.contact-form .button.button-primary {
+    align-self: flex-start;
+    min-height: 2.9rem;
+    margin-top: 0.45rem;
+    padding: 0.8rem 1.15rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.55rem;
+    background: var(--accent);
+    color: #fff;
+    box-shadow: none;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.contact-form .button.button-primary:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.contact-form .button.button-primary:active {
+    transform: none;
+    box-shadow: none;
+}
+
+.contact-form .button.button-primary:focus-visible,
+.service-order-button:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    outline-offset: 2px;
+}
+
+
+/* Service order button — заказать */
+.service-order-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.35rem;
+    margin-top: 0.35rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--accent);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: var(--accent);
+    box-shadow: none;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.service-order-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.service-order-button:active {
+    transform: none;
+}
+
+body.dark .service-order-button {
+    color: #c7b7ff;
+}
+
+body.dark .service-order-button:hover {
+    color: #fff;
+}
+
+
+/* Адаптация для мобильных устройств */
+@media (max-width: 48rem) {
+    .contact-form .button.button-primary {
+        width: 100%;
+    }
+
+    .contact-form .agreement-label {
+        width: auto;
+    }
+}
