@@ -1427,6 +1427,7 @@ body.dark .search-field input { background: var(--ink); border-color: var(--mute
 }
 
 .projects-selects { display: flex; flex-wrap: wrap; gap: .8rem; }
+.search-container { display: flex; flex-direction: column; gap: .35rem;}
 .select-group { display: flex; flex-direction: column; gap: .35rem; }
 .select-group label { font-size: .75rem; font-weight: 700; color: var(--muted); }
 .select-group select,

@@ -484,6 +484,7 @@ function sortProjects(projects, sortBy = 'default') {
 }
 
 // ===== Единое состояние (задания 13 и 15) =====
+let query = "";   
 let category = 'all';      // all | landing | shop | app
 let technology = 'all';    // all | HTML | CSS | JavaScript | React
 let sortBy = 'default';    // default | name-asc | name-desc | rating-desc | year-desc
@@ -521,6 +522,7 @@ function updateEmptyState(projects) {
 // ===== Задание 15. updateProjects(): конвейер, каждый этап получает результат предыдущего =====
 function updateProjects() {
     let result = projects;                              // 1. исходные данные
+    result = searchProjects(result, query);
     result = filterProjects(result, category);          // 2. по категории
     result = filterByTechnology(result, technology);    // 3. по технологии
     result = sortProjects(result, sortBy);              // 4. сортировка (копия)
@@ -576,5 +578,85 @@ showMoreBtn.addEventListener('click', showMore);
 
 // Первый вызов — после подключения всех событий
 updateProjects();
+
+
+// 13 Лабораторная
+// 2 задание
+const searchInput = document.getElementById('project-search');
+const clearSearchBtn = document.getElementById('clear-search');
+
+searchInput.addEventListener('input', () => {
+    query = searchInput.value;
+    limit = LIMIT_STEP;
+
+    updateProjects();
+});
+
+clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    query = '';
+    limit = LIMIT_STEP;
+
+    updateProjects();
+});
+
+// 3 задание
+function searchProjects(projects, query = "") {
+    const searchQuery = query.toLowerCase().trim();
+    
+    if (searchQuery === "") {
+        return projects;
+    }
+    return projects.filter(project => {
+        return (
+            project.title.toLowerCase().includes(searchQuery) ||
+
+            project.description.toLowerCase().includes(searchQuery) ||
+
+            project.technologies.some(technology =>
+                technology.toLowerCase().includes(searchQuery)
+            )
+        );
+    });
+}
+
+console.log(searchProjects(projects, "smart"));
+console.log(searchProjects(projects, "FIT "));
+console.log(searchProjects(projects, "school"));
+console.log(searchProjects(projects, "css"));
+console.log(searchProjects(projects, "Creative studio"));
+console.log(searchProjects(projects, ""));
+
+
+// ===== Задание 07. Получение данных =====
+
+const contactForm = document.getElementById('contact-form');
+
+contactForm.addEventListener('submit', (event) => {
+
+    // 1. Отменяем стандартную отправку
+    event.preventDefault();
+
+    // 2. Получаем данные формы
+    const formData = new FormData(contactForm);
+
+    // 3. Преобразуем данные в объект
+    const formObject = Object.fromEntries(formData.entries());
+
+    // 4. Проверяем checkbox
+    const isChecked = formData.has('consent');
+
+    // 5. Выводим результат
+    console.log(formObject);
+    console.log('Checkbox отмечен:', isChecked);
+
+});
+
+
+
+
+
+
+
 
 
