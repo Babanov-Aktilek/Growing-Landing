@@ -157,6 +157,7 @@
                         <button type="button" class="category" data-category="shop" aria-pressed="false">Магазины</button>
                         <button type="button" class="category" data-category="app" aria-pressed="false">Приложения</button>
                     </div>
+                    <button type="button" class="category" id="favorites-filter" aria-pressed="false">♥ Избранное (<span id="favorites-count">0</span>)</button>
                     <div class="projects-selects">
                         <div class="search-container">
                             <label for="project-search">Поиск проектов</label>
@@ -261,20 +262,22 @@
                 <div><p class="section-label">06 / Отзывы</p>
                     <h2>Что говорят <em>обо мне.</em></h2></div>
                 <p class="section-intro">Подготовленный HTML-блок. На лекции №11 превратим его в слайдер.</p></div>
-            <div class="review-card" id="review-card">
-                <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
-                <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
-                    работа!»
-                </blockquote>
-                <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
-                    <div><strong id="review-author">Алина М.</strong><span
-                            id="review-role">Учебный отзыв (вымышленный)</span></div>
+            <div class="reviews-slider">
+                <div class="review-card" id="review-card">
+                    <div class="review-stars" aria-label="Пять звёзд">★★★★★</div>
+                    <blockquote id="review-text">«Аккуратный адаптивный сайт и приятный интерфейс. Отличная учебная
+                        работа!»
+                    </blockquote>
+                    <div class="review-person"><span class="review-avatar" aria-hidden="true">АМ</span>
+                        <div><strong id="review-author">Алина М.</strong><span
+                                id="review-role">Учебный отзыв (вымышленный)</span></div>
+                    </div>
                 </div>
-            </div>
-            <div class="review-controls"><span id="review-counter">01 / 03</span>
-                <div>
-                    <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
-                    <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+                <div class="review-controls"><span id="review-counter">01 / 03</span>
+                    <div>
+                        <button type="button" id="prev-review" aria-label="Предыдущий отзыв">←</button>
+                        <button type="button" id="next-review" aria-label="Следующий отзыв">→</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -334,16 +337,18 @@
                 </label>
                 <small class="field-error" id="checkbox-error" aria-live="polite"></small>
 
-                <button class="button button-primary" type="submit">Отправить сообщение ↗</button>
+                <div id="form-status" role="status" hidden>
+                    <span class="spinner" hidden></span><span id="status-text"></span>
+                </div>
+                <button class="button button-primary" id="send-btn" type="submit">Отправить сообщение ↗</button>
                 <p class="form-note">Демонстрационная форма: данные проверяются в браузере и никуда не отправляются.</p>
-                <p id="form-feedback" class="form-feedback" aria-live="polite" role="status"></p>
             </form>
         </div>
     </section>
 </main>
 <footer class="footer">
     <div class="container footer-inner"><a class="brand" href="#top"><span class="brand-mark">G</span> grow<span
-            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><a href="#top">Наверх ↑</a>
+            class="brand-dot">.</span>dev</a><span>Учебный проект · Growing Landing</span><span id="visits-count"></span><a href="#top">Наверх ↑</a>
     </div>
 </footer>
 

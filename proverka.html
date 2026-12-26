@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест LocalStorage</title>
+    <style>body { font: 15px Consolas, monospace; padding: 1rem; }</style>
+</head>
+<body>
+<h1>Проверка LocalStorage</h1>
+<pre id="log"></pre>
+<script>
+    // Запускать на отдельном порту (отдельный origin): страница вызывает clear().
+    const log = document.querySelector('#log');
+    function print(label, value) {
+        log.textContent += `${label}: ${value}\n`;
+        console.log(label, value);
+    }
+
+    if (location.port !== '5501') {
+        print('Остановлено', 'откройте http://localhost:5501/storage-test.html');
+    } else {
+        print('После перезагрузки demo', localStorage.getItem('demo'));
+        localStorage.setItem('demo', '42');
+        localStorage.setItem('temp', 'удалить');
+        print('getItem("demo")', localStorage.getItem('demo'));
+        print('key(0)', localStorage.key(0));
+        print('length', localStorage.length);
+        localStorage.removeItem('temp');
+        print('getItem("temp") после removeItem', localStorage.getItem('temp'));
+        localStorage.clear();
+        print('length после clear()', localStorage.length);
+        localStorage.setItem('demo', '42');   // остаётся для проверки F5
+    }
+</script>
+</body>
+</html>
