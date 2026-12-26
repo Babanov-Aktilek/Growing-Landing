@@ -339,6 +339,7 @@ btnNext.addEventListener('click', nextSlide);
 btnPrev.addEventListener('click', prevSlide);
 renderSlide();
 
+
 // ЛБ №14, задания 09–10: автопрокрутка отзывов
 const reviewsSlider = document.querySelector('.reviews-slider');
 let intervalId = null;
@@ -462,6 +463,7 @@ function createProjectCard(project) {
     card.appendChild(media);
     card.appendChild(body);
 
+
     // ЛБ №14, задание 07: кнопка «Избранное»
     const isFavorite = favorites.includes(project.id);
     const heart = document.createElement('button');
@@ -476,6 +478,7 @@ function createProjectCard(project) {
 
     return card;
 }
+
 
 // ===== Задание 8. renderProjects(projects, limit = 4): динамический вывод =====
 function renderProjects(projects, limit = 4) {
@@ -544,6 +547,7 @@ let sortBy = 'default';    // default | name-asc | name-desc | rating-desc | yea
 let limit = 4;             // сколько проектов показываем
 const LIMIT_STEP = 4;
 
+
 // ЛБ №14: чтение JSON из LocalStorage; повреждённые данные не ломают сайт
 function readStorage(key, fallback) {
     try {
@@ -593,6 +597,7 @@ function updateFavoritesCounter() {
 function saveFilters() {
     localStorage.setItem('filters', JSON.stringify({ category, technology, sortBy }));
 }
+
 
 // ===== Задание 12. updateCounter(count): счётчик =====
 function getProjectWord(n) {
@@ -692,6 +697,8 @@ favoritesBtn.addEventListener('click', () => {
     updateProjects();
 });
 
+
+
 // ЛБ №14, задание 04: восстановление фильтров (только допустимые значения)
 function restoreFilters() {
     const saved = readStorage('filters', {});
@@ -734,6 +741,8 @@ function searchProjects(projects, query = '') {
         )
     );
 }
+
+
 
 // ЛБ №14, задание 11: Debounce
 function debounce(fn, delay = 300) {
